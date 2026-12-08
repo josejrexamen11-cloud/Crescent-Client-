@@ -3,7 +3,7 @@
   "id": "crescent",
   "version": "${version}",
   "name": "Crescent Client",
-  "description": "HUD modules (FPS, CPS, Keystrokes, Ping) and a toggle menu for Crescent.",
+  "description": "Crescent HUD modules and mod menu for Minecraft 1.21.11.",
   "authors": ["Crescent"],
   "license": "GPL-3.0",
   "environment": "client",
@@ -12,9 +12,9 @@
   },
   "mixins": ["crescent.mixins.json"],
   "depends": {
-    "fabricloader": ">=0.15.0",
-    "minecraft": "~1.20.1",
-    "java": ">=17",
+    "fabricloader": ">=0.18.1",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
     "fabric-api": "*"
   }
 }
