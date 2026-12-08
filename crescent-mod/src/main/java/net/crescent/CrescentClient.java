@@ -10,6 +10,7 @@ import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.option.KeyBinding;
 import net.minecraft.client.util.InputUtil;
+import net.minecraft.util.Identifier;
 import org.lwjgl.glfw.GLFW;
 
 public class CrescentClient implements ClientModInitializer {
@@ -19,11 +20,16 @@ public class CrescentClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
+        KeyBinding.Category category = KeyBinding.Category.create(
+                Identifier.of("crescent", "main")
+        );
+
         menuKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
                 "key.crescent.menu",
                 InputUtil.Type.KEYSYM,
                 GLFW.GLFW_KEY_RIGHT_SHIFT,
-                "category.crescent"));
+                category
+        ));
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (menuKey.wasPressed()) {
@@ -31,7 +37,9 @@ public class CrescentClient implements ClientModInitializer {
             }
         });
 
-        HudRenderCallback.EVENT.register((drawContext, tickDelta) -> {
+        // Kept on the supported 1.21.11 API. HudRenderCallback is deprecated
+        // in favour of HudElementRegistry, but is still present in 1.21.11.
+        HudRenderCallback.EVENT.register((drawContext, tickCounter) -> {
             MinecraftClient mc = MinecraftClient.getInstance();
             if (mc.options.hudHidden || mc.player == null) {
                 return;
