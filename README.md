@@ -1,37 +1,42 @@
 <div align="center">
-  <img width="120" height="120" alt="Ray" src="https://github.com/user-attachments/assets/c32ef0e8-28dc-4e2f-af0f-d5ad04c22071" />
-  <h1>RayLauncher</h1>
+  <h1>Crescent Client</h1>
+  <p><strong>Minecraft: Java Edition for Android</strong></p>
+  <p>Liquid Glass launcher experience with a companion Fabric client mod.</p>
 </div>
 
-**RayLauncher** is an unofficial modified version of [Zalith Launcher 2](https://github.com/ZalithLauncher/ZalithLauncher2), featuring additional customization, very lightweight size, and visual enhancements.
+Crescent Client is an Android launcher fork based on Zalith Launcher 2 / RayLauncher. It retains the existing Java Edition runtime and launcher systems while adding a Crescent-branded experience.
 
-## Features
+## Current project components
 
-- **Liquid Glass UI** — Enhanced interface with Liquid Glass visual effects and translucent materials.
-- **Custom Music Player** — Dedicated music player card with local music library support and external music sources, including Shizuku integration for supported access workflows.
-- **Audio Visualizer** — Audio spectrum visualization through customizable visualizer cards.
-- **PanVK Execution Support** — Modified driver execution handling to support MediaTek Vulkan drivers.
-- **Cape System** — Additional cape functionality.
-- **Built-in Screen Recorder** — Integrated screen recording.
-- **Audio Visualizer** — Audio spectrum visualization through customizable visualizer cards.
-- **Media Overlay** — Add image and video overlays to the launcher interface.
-- **Custom Startup Animation** — Additional startup animation customization.
-- **Customizable Card Grid** — Flexible card layout with drag-and-drop positioning, resizing, and an adjustment mode.
+- **Android launcher** — Existing Zalith/Ray launcher engine, account handling, version management, downloads and game launch flow.
+- **Liquid Glass foundation** — Existing PrismalAGSL integration and glass page capture infrastructure.
+- **Crescent Fabric mod** — Separate client-side mod in `crescent-mod/` for Minecraft Java 1.20.1.
+- **HUD modules** — FPS, CPS, ping and keystrokes modules, with a Right Shift toggle menu.
 
-## Credits & Acknowledgements
+## Planned launcher/client work
 
-RayLauncher is based on [Zalith Launcher 2](https://github.com/ZalithLauncher/ZalithLauncher2) and incorporates components from the following projects:
+- Crescent glass-styled home and settings experience.
+- Persistent custom HUD layout and visibility controls.
+- Performance profiles and safe graphics recommendations.
+- Mod manager workflows for importing, listing and removing compatible mods.
+- Build and publish the Android APK and Crescent Fabric mod JAR as separate artifacts.
 
-| Project | Contribution | License |
-|---|---|---|
-| [Zalith Launcher 2](https://github.com/ZalithLauncher/ZalithLauncher2) | Original launcher and upstream project | GPL-3.0 |
-| [ZalithLauncher2Plus](https://github.com/Star1xr/ZalithLauncher2Plus) | Cape system and built-in screen recorder | GPL-3.0 |
-| [PrismalAGSL](https://github.com/styropyr0/PrismalAGSL) | Liquid Glass UI components | MIT |
+## Build
 
-Thanks to the developers and contributors of these projects.
+The Android launcher is built from the repository root:
 
-## License
+```bash
+./gradlew ZalithLauncher:assembleRelease
+```
 
-RayLauncher is distributed under the **GNU General Public License v3.0 (GPL-3.0)**.
+The companion Fabric mod is built separately:
 
-See [LICENSE](LICENSE) for the full license text. Applicable copyright notices and license terms must be retained.
+```bash
+./gradlew -p crescent-mod build
+```
+
+The Fabric mod currently targets Minecraft Java 1.20.1 and requires Fabric Loader, Fabric API and Java 17 or newer. It is not automatically injected into every Minecraft version by the launcher; install it into a compatible Fabric instance.
+
+## Credits and licensing
+
+Crescent is based on Zalith Launcher 2 and contains upstream components and contributions. Preserve all upstream copyright notices and comply with the GPL-3.0 and the individual dependency licenses. See `LICENSE` and the relevant module files.
