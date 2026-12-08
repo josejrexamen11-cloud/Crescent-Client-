@@ -99,13 +99,13 @@ jobs:
           java-version: "21"
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v5
-      - name: Build Crescent Fabric mod
+      - name: Build Crescent Fabric mod for Minecraft 1.21.11
         run: |
           chmod +x gradlew
           ./gradlew -p crescent-mod build
-      - name: Upload Crescent Fabric mod JAR
+      - name: Upload Crescent Fabric mod JAR (1.21.11)
         uses: actions/upload-artifact@v7
         with:
-          name: Crescent-Fabric-Mod-MC-1.20.1
+          name: Crescent-Fabric-Mod-MC-1.21.11
           path: crescent-mod/build/libs/*.jar
           if-no-files-found: error
